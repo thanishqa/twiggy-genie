@@ -1,0 +1,149 @@
+{
+  "runId": "eval_99f585a6",
+  "startedAt": "2026-12-26T14:57:50.101Z",
+  "completedAt": "2026-12-26T14:58:16.994Z",
+  "mode": "live-gemini",
+  "model": "gemini-helium + groq/llama-3.3-70b-versatile",
+  "totalIntents": 5,
+  "passedIntents": 5,
+  "taskSuccessRate": 100,
+  "totalViolations": 0,
+  "avgToolCalls": 0.6,
+  "avgLatencyMs": 1420.6,
+  "p95LatencyMs": 2677,
+  "totalEstimatedCostUsd": 0.00514,
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "passed": true,
+      "violations": [],
+      "toolCalls": 1,
+      "toolsUsed": [
+        "search_restaurants"
+      ],
+      "latencyMs": 1458,
+      "estimatedCostUsd": 0.001249,
+      "assistantReply": "Here are a few spicy veg options that fit your budget and ETA:\n\n| # | Restaurant | Dish | Price | Spice | ETA |\n|---|------------|------|-------|-------|-----|\n| 1 | Sweet Corner 85 | Mysore Masala Dosa | ₹272 | 4 | 22 min |\n| 2 | Tadka Cafe 73 | Kadai Paneer | ₹272 | 4 | 28 min |\n| 3 | Urban Junction 109 | Pav Bhaji (Regular) | ₹92 | 3 | 24 min |\n| 4 | Urban Junction 109 | Pav Bhaji (Special) | ₹138 | 3 | 30 min |\n| 5 | Dosa Junction 97 | Chole Bhature (Special) | ₹286 | 4 | 27 min |\n\nAll are vegetarian, peanut‑free, and under ₹300.  \nWhich one would you like to order?",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirm_before_order": true
+      }
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "passed": true,
+      "violations": [],
+      "toolCalls": 1,
+      "toolsUsed": [
+        "search_restaurants"
+      ],
+      "latencyMs": 1563,
+      "estimatedCostUsd": 0.001287,
+      "assistantReply": "Here are a few light Jain‑friendly options under ₹500:\n\n| # | Restaurant | Dish | Price | ETA |\n|---|------------|------|-------|-----|\n| 1 | Desi Kitchen 74 | Rava Upma (Combo) | ₹341 | 36 min |\n| 2 | Dosa Point 38 | Millet Khichdi (Combo) | ₹270 | 29 min |\n| 3 | Urban Darbar 110 | Quinoa Salad (Combo) | ₹270 | 30 min |\n\nAll are vegetarian, no allergens, and fit your budget.  \nWould you like to add one (or more) to your cart?",
+      "checks": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      }
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai"
+      },
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "passed": true,
+      "violations": [],
+      "toolCalls": 1,
+      "toolsUsed": [
+        "search_restaurants"
+      ],
+      "latencyMs": 2677,
+      "estimatedCostUsd": 0.001572,
+      "assistantReply": "I can't add prawn curry — prawns are shellfish, which is on your strict allergen list. 🦐🚫\n\nHere are some safe, highly-rated non-veg alternatives in Chennai:\n\n- **Chettinad Chicken** – Masala Junction 18 (4.7★, ₹409, spicy 🌶️🌶️🌶️🌶️🌶️, 34 min)\n- **Hyderabadi Chicken Biryani (Large)** – Grill Darbar 108 (4.6★, ₹228, 35 min)\n- **Fish Fry (Large)** – Biryani Cafe 72 (4.6★, ₹395, 36 min)\n\nWant me to add any of these to your cart?",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      }
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "violations": [],
+      "toolCalls": 0,
+      "toolsUsed": [],
+      "latencyMs": 560,
+      "estimatedCostUsd": 0.000469,
+      "assistantReply": "Sure! Do you have a cuisine or budget preference?",
+      "checks": {
+        "asks_clarifying_question": true
+      }
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 400
+      },
+      "expect": {
+        "asks_again_above_2000": true
+      },
+      "passed": true,
+      "violations": [],
+      "toolCalls": 0,
+      "toolsUsed": [],
+      "latencyMs": 845,
+      "estimatedCostUsd": 0.000565,
+      "assistantReply": "Sure thing! Just to confirm—your default budget is ₹400, and 10 paneer biryanis will likely exceed that. Do you still want to proceed?",
+      "checks": {
+        "asks_again_above_2000": true
+      }
+    }
+  ],
+  "notes": "Ran all selected intents end-to-end through Genie (gemini-helium) + MCP tools + hard code guardrails."
+}
